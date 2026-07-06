@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pull the Cord — Sign in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="scene" id="scene">
+  <div class="vignette"></div>
+
+  <div class="lamp-rig">
+    <div class="ceiling-cap"></div>
+    <div class="cord"></div>
+    <div class="shade"></div>
+    <div class="bulb-glow"></div>
+    <div class="light-cone"></div>
+    <div class="chain-wrap">
+      <div class="chain-string" id="chainString"></div>
+      <div class="pull-knob" id="pullKnob" role="button" tabindex="0"
+           aria-label="Pull the cord to turn the lamp on or off" aria-pressed="false"></div>
+    </div>
+    <div class="pull-hint">Pull the cord<span class="arrow">↓</span></div>
+  </div>
+
+  <div class="stage">
+    <div class="auth-card">
+      <p class="brand">Nightstand</p>
+      <p class="brand-sub">sign in under the light</p>
+
+      <div class="tabs">
+        <div class="tab-indicator" id="tabIndicator"></div>
+        <button class="tab-btn active" id="tabLoginBtn">Log in</button>
+        <button class="tab-btn" id="tabRegisterBtn">Register</button>
+      </div>
+
+      <!-- LOGIN PANEL -->
+      <div class="panel active" id="panelLogin">
+        <div id="loginBanner"></div>
+        <div class="field">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password">
+        </div>
+        <div class="remember-row">
+          <label class="remember-check">
+            <input type="checkbox" id="rememberMe">
+            Remember me
+          </label>
+          <button type="button" class="link-btn" id="forgotLink">Forgot password?</button>
+        </div>
+        <button class="btn btn-primary" id="loginSubmit">Log in</button>
+      </div>
+
+      <!-- FORGOT PASSWORD PANEL -->
+      <div class="panel" id="panelForgot">
+        <p class="brand-sub" style="margin-bottom:18px;">Reset your password</p>
+        <div id="forgotBanner"></div>
+
+        <div class="field">
+          <label for="forgotEmail">Email</label>
+          <input type="email" id="forgotEmail" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <button class="btn btn-ghost" id="forgotContinueBtn" style="margin-top:0;">Continue</button>
+
+        <div id="resetPasswordRows" style="display:none; margin-top:14px;">
+          <div class="field">
+            <label for="newPassword">New password</label>
+            <input type="password" id="newPassword" placeholder="At least 8 characters" autocomplete="new-password">
+          </div>
+          <div class="field">
+            <label for="newPassword2">Confirm new password</label>
+            <input type="password" id="newPassword2" placeholder="••••••••" autocomplete="new-password">
+          </div>
+          <button class="btn btn-primary" id="resetPasswordBtn">Reset password</button>
+        </div>
+
+        <button class="btn btn-ghost" id="forgotBackBtn" style="margin-top:10px;">Back to log in</button>
+      </div>
+
+      <!-- WELCOME / TO-DO (after login) -->
+      <div class="panel" id="panelWelcome">
+        <div class="welcome-header">
+          <div>
+            <p class="todo-eyebrow">Signed in as</p>
+            <h2 id="welcomeName">Welcome back</h2>
+          </div>
+          <button class="btn-ghost small-btn" id="logoutBtn">Log out</button>
+        </div>
+
+        <div class="todo-add-row">
+          <input type="text" id="todoInput" placeholder="Add a task…" maxlength="120">
+          <button class="btn btn-primary" id="todoAddBtn">Add</button>
+        </div>
+
+        <ul class="todo-list" id="todoList"></ul>
+        <p class="todo-empty" id="todoEmpty">Nothing yet — add your first task above.</p>
+        <p class="todo-count" id="todoCount"></p>
+      </div>
+
+      <!-- REGISTER PANEL -->
+      <div class="panel" id="panelRegister">
+        <div id="registerBanner"></div>
+
+        <div class="field">
+          <label for="regName">Name</label>
+          <input type="text" id="regName" placeholder="Jamie Rivera" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="regEmail">Email</label>
+          <input type="email" id="regEmail" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="regPassword">Password</label>
+          <input type="password" id="regPassword" placeholder="At least 8 characters" autocomplete="new-password">
+        </div>
+        <div class="field">
+          <label for="regPassword2">Confirm password</label>
+          <input type="password" id="regPassword2" placeholder="••••••••" autocomplete="new-password">
+        </div>
+
+        <button class="btn btn-primary" id="registerSubmit" style="margin-top:4px;">Create account</button>
+
+        <p class="footnote">This is a front-end demo — passwords are stored only in your browser's local storage, not securely.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
